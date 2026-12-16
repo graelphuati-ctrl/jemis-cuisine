@@ -57,7 +57,7 @@ export function Navbar() {
           <a href="#home" aria-label={`${restaurant.legalName} — ${t.nav.home}`} className="relative z-10">
             <Logo />
           </a>
-          <ul className="hidden items-center gap-9 lg:flex">
+          <ul className="hidden items-center gap-8 xl:flex">
             {links.map((l) => (
               <li key={l.id}>
                 <a href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}
@@ -72,7 +72,7 @@ export function Navbar() {
             <span className="hidden md:inline-flex">
               <Magnetic><a href="#reservation" className="btn-gold !py-3 !px-5">{t.nav.reserve}</a></Magnetic>
             </span>
-            <button onClick={() => setOpen(true)} className="flex h-11 w-11 items-center justify-center border border-gold/30 text-ivory lg:hidden" aria-label={t.nav.open} aria-expanded={open} aria-controls="mobile-menu">
+            <button onClick={() => setOpen(true)} className="flex h-11 w-11 items-center justify-center border border-gold/30 text-ivory xl:hidden" aria-label={t.nav.open} aria-expanded={open} aria-controls="mobile-menu">
               <Menu size={20} strokeWidth={1.4} />
             </button>
           </div>
