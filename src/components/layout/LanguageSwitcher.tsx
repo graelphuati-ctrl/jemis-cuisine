@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useI18n } from "@/i18n/context";
 import { locales, type Locale } from "@/i18n/dictionaries";
 
@@ -7,7 +8,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const go = (l: Locale) => {
     if (l === locale) return;
     try { sessionStorage.setItem("jemis-intro-seen", "1"); } catch {}
-    window.location.assign((l === "fr" ? "/" : "/en") + window.location.hash);
+    window.location.assign(asset(l === "fr" ? "/" : "/en/") + window.location.hash);
   };
   return (
     <div className={`items-center gap-1 text-[0.68rem] tracking-[0.2em] ${className || "flex"}`} role="group" aria-label={t.nav.language}>

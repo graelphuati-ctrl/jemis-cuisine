@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/context";
@@ -20,10 +21,10 @@ function HeroVideo({ className, label }: { className: string; label?: string }) 
   return (
     <video
       ref={ref} className={className} autoPlay={!reduce} muted loop playsInline preload="metadata"
-      poster="/video/hero-poster.webp" aria-label={label} aria-hidden={label ? undefined : true}
+      poster={asset("/video/hero-poster.webp")} aria-label={label} aria-hidden={label ? undefined : true}
     >
-      <source src="/video/hero.webm" type="video/webm" />
-      <source src="/video/hero.mp4" type="video/mp4" />
+      <source src={asset("/video/hero.webm")} type="video/webm" />
+      <source src={asset("/video/hero.mp4")} type="video/mp4" />
     </video>
   );
 }

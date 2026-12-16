@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { Metadata, Viewport } from "next";
 import { restaurant } from "@/config/restaurant";
 import { getDictionary, type Locale } from "@/i18n/dictionaries";
@@ -34,7 +35,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
         <noscript><style>{`#intro{display:none}`}</style></noscript>
-        <link rel="preload" as="image" href="/video/hero-poster.webp" />
+        <link rel="preload" as="image" href={asset("/video/hero-poster.webp")} />
         <JsonLd locale={locale} />
       </head>
       <body className="grain">

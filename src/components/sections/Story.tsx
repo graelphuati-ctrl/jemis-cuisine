@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -37,11 +38,11 @@ export function Story() {
         <div className="relative lg:col-span-7">
           <motion.div style={{ y: y1 }} className="relative ml-auto aspect-[4/5] w-[86%] overflow-hidden" data-cursor="view" data-cursor-label="Jemi's">
             <motion.div className="h-full w-full" initial={reduce ? false : { clipPath: "inset(0 0 100% 0)", scale: 1.2 }} whileInView={{ clipPath: "inset(0 0 0% 0)", scale: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}>
-              <Image src="/images/teppanyaki-chef.webp" alt={t.story.imgAlt1} fill sizes="(min-width:1024px) 50vw, 90vw" className="object-cover object-[70%_40%]" />
+              <Image src={asset("/images/teppanyaki-chef.webp")} alt={t.story.imgAlt1} fill sizes="(min-width:1024px) 50vw, 90vw" className="object-cover object-[70%_40%]" />
             </motion.div>
           </motion.div>
           <motion.div style={{ y: y2 }} className="absolute -bottom-10 left-0 aspect-[4/3] w-[52%] overflow-hidden border-[10px] border-ink shadow-2xl md:-bottom-16">
-            <Image src="/images/bar.webp" alt={t.story.imgAlt2} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
+            <Image src={asset("/images/bar.webp")} alt={t.story.imgAlt2} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
           </motion.div>
           <p aria-hidden className="absolute right-0 top-1/2 hidden translate-x-full -rotate-90 text-[0.6rem] uppercase tracking-[0.5em] text-stone xl:block">Asian Fusion Cuisine</p>
         </div>

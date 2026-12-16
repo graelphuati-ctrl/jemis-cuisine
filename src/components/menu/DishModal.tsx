@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -58,7 +59,7 @@ function DishDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) 
       >
         <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[520px]">
           {item.image ? (
-            <Image src={item.image} alt={item.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+            <Image src={asset(item.image)} alt={item.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-coal-2 to-ink">
               <Monogram className="h-28 w-auto text-gold/25" />

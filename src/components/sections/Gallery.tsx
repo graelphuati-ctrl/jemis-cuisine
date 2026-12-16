@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -61,7 +62,7 @@ export function Gallery() {
                 className="mb-3 break-inside-avoid md:mb-5">
                 <button onClick={() => setIndex(i)} data-cursor="view" data-cursor-label={locale === "fr" ? "Voir" : "View"} aria-label={`${t.gallery.open} : ${img.alt[locale]}`}
                   className="group relative block w-full overflow-hidden bg-coal">
-                  <Image src={img.src} alt={img.alt[locale]} width={img.w} height={img.h} sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
+                  <Image src={asset(img.src)} alt={img.alt[locale]} width={img.w} height={img.h} sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
                     className="h-auto w-full transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]" />
                   <span className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/30" />
                   <span className="absolute bottom-0 left-0 right-0 translate-y-full p-4 text-left text-xs text-ivory transition-transform duration-700 group-hover:translate-y-0">{img.alt[locale]}</span>
@@ -87,7 +88,7 @@ export function Gallery() {
               <motion.figure key={current.src} className="relative z-10 flex max-h-[86svh] max-w-[92vw] flex-col items-center"
                 initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.45, ease: EASE }}
                 drag="x" dragConstraints={{ left: 0, right: 0 }} onDragEnd={(_, info) => { if (info.offset.x < -60) step(1); else if (info.offset.x > 60) step(-1); }}>
-                <Image src={current.src} alt={current.alt[locale]} width={current.w} height={current.h} sizes="92vw" className="max-h-[78svh] w-auto object-contain" priority />
+                <Image src={asset(current.src)} alt={current.alt[locale]} width={current.w} height={current.h} sizes="92vw" className="max-h-[78svh] w-auto object-contain" priority />
                 <figcaption className="mt-4 text-center text-sm text-stone">{current.alt[locale]} <span className="ml-3 text-gold">{(index ?? 0) + 1} / {items.length}</span></figcaption>
               </motion.figure>
             </AnimatePresence>

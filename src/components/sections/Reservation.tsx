@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Mail, Minus, Plus } from "lucide-react";
@@ -66,7 +67,7 @@ export function Reservation() {
   return (
     <section id="reservation" className="relative overflow-hidden bg-ink py-28 md:py-40">
       <div className="absolute inset-0 opacity-25">
-        <Image src="/images/dining-arches.webp" alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={asset("/images/dining-arches.webp")} alt="" fill sizes="100vw" className="object-cover" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/90 to-ink" />
 

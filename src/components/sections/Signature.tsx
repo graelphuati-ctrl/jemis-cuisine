@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -26,7 +27,7 @@ function SignatureRow({ id, index }: { id: string; index: number }) {
         aria-label={`${t.signature.view} — ${item.name}`}
       >
         <motion.div className="absolute inset-[-10%]" style={{ y: imgY }}>
-          <Image src={item.image!} alt={item.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" />
+          <Image src={asset(item.image!)} alt={item.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-40" />
         <span className="absolute left-6 top-6 font-display text-6xl text-ivory/90">0{index + 1}</span>
